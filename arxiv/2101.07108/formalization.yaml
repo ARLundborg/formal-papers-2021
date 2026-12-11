@@ -1,0 +1,98 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "arxiv-2101.07108"
+  description: "Lean 4 formalization of \"Conditional Independence Testing in Hilbert Spaces with Applications to Functional Data Analysis\" (arXiv:2101.07108v3; DOI: 10.1111/rssb.12544), covering minimax hardness of conditional independence testing in infinite-dimensional Hilbert spaces, uniform stochastic convergence and Hilbert-space LLN/CLT theory, uniform asymptotic level and local power of the Generalised Hilbertian Covariance Measure (GHCM), and closed-ray GCV-tuned Hilbertian ridge regression."
+  authors:
+    - "Anton Rask Lundborg"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Conditional Independence Testing in Hilbert Spaces with Applications to Functional Data Analysis"
+    authors:
+      - "Anton Rask Lundborg"
+      - "Rajen D. Shah"
+      - "Jonas Peters"
+    id: "arxiv:2101.07108"
+    type: "article"
+    relationship: "formalizes"
+    license: "CC-BY-4.0"
+    license_url: "https://creativecommons.org/licenses/by/4.0/"
+    author_endorsement: "participated"
+    year: 2021
+    url: "https://arxiv.org/abs/2101.07108"
+    source_category: "arxiv"
+    arxiv: "2101.07108"
+    arxiv_version: "v3"
+    submitted_date: "2021-01-18"
+    updated_date: "2022-05-27"
+    doi: "10.1111/rssb.12544"
+    venue: "Journal of the Royal Statistical Society: Series B (Statistical Methodology)"
+
+classification:
+  arxiv:
+    - "math.ST"
+    - "stat.ME"
+    - "stat.TH"
+  msc2020:
+    - "62G10"
+    - "62R10"
+    - "60B12"
+    - "62G08"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: "builds-on"
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Antigravity"
+
+status:
+  scope: "Complete 100% sorry-free formalization of all 56 numbered mathematical items in arXiv:2101.07108v3 (Theorems 1-9, Propositions 1-19, Lemmas 1-19, Corollaries 1-2, Definitions 1-5, Algorithm 1, and Remark 1), key numbered equations, unconditional infinite-dimensional non-vacuity witnesses on SeqL2, and machine-checked counterexamples with sharp repairs for minor source-text discrepancies."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+    - declaration: "Papers.arxiv_2101_07108.thm1_main_hardness_theorem"
+      file: "Papers/arxiv_2101_07108/GaussianHardnessInfiniteDim.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2101_07108.thm2_ghcm_asymptotic_normality_and_cov"
+      file: "Papers/arxiv_2101_07108/GHCMAsymptoticNormality.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2101_07108.thm3_ghcm_uniform_level"
+      file: "Papers/arxiv_2101_07108/GHCMUniformLevel.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2101_07108.thm4_sample_split_ghcm_power"
+      file: "Papers/arxiv_2101_07108/GHCMSampleSplitPower.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2101_07108.thm5_ridge_regression_ghcm_uniform_level"
+      file: "Papers/arxiv_2101_07108/RidgeRegressionGHCM.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2101_07108.thm6_gaussian_simple_power_bound"
+      file: "Papers/arxiv_2101_07108/SimpleGaussianPowerBound.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2101_07108.thm7_gaussian_multivariate_power_bound"
+      file: "Papers/arxiv_2101_07108/MultivariateGaussianPowerBound.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2101_07108.thm8_gaussian_finiteDim_XY_infiniteDim_Z_hard"
+      file: "Papers/arxiv_2101_07108/GaussianFLMClass.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2101_07108.thm9_indep_add_preserves_uniform_abs_cont_lebesgue"
+      file: "Papers/arxiv_2101_07108/UniformConvergence.lean"
+      sorry_count: 0
+    - declaration: "Papers.arxiv_2101_07108.cor2_exponential_decay_mse_bigO"
+      file: "Papers/arxiv_2101_07108/RidgeExponentialDecay.lean"
+      sorry_count: 0
+
+fidelity:
+  divergences: "Minor source discrepancies uncovered during formalization are accompanied by machine-checked counterexamples and sharp repairs: (1) Lemmas 4-5 require the bounded regression-operator hypothesis of Proposition 7; (2) Theorem 7 uses the per-coordinate pair count binom(n, 2) rather than binom(n, 2d) and Lemma 3 assumes nonnegative singular correlations; (3) Proposition 12 and Corollary 1 require uniform tightness of the dominated family; (4) Theorem 4 uses the centered population covariance operator Cov_P(eps_P (x) xi_P); (5) Equation (20) extends the GCV objective continuously to the closed ray [0, infty); (6) Lemma 19 uses Cov_P(Z) and max(sigma^2, C^2) with guarded Real.sSup; and (7) Corollary 2 establishes the sharp O(log n / n) GCV ridge MSPE rate rather than o(log n / n)."
+
+review:
+  status: "agent-reviewed"
